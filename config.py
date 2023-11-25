@@ -1,10 +1,20 @@
-import os
+import configparser
 
-# Configuration for real-time data ingestion
-DATA_SOURCE = os.getenv('DATA_SOURCE', 'default_source')
-KAFKA_TOPIC = os.getenv('KAFKA_TOPIC', 'data_topic')
-KAFKA_BOOTSTRAP_SERVERS = os.getenv('KAFKA_BOOTSTRAP_SERVERS', 'localhost:9092')
+# Initialize the config parser
+config = configparser.ConfigParser()
 
-# Configuration for Flask app
-FLASK_HOST = os.getenv('FLASK_HOST', '127.0.0.1')
-FLASK_PORT = int(os.getenv('FLASK_PORT', 5000))
+# Read the configuration file
+config.read('config.ini')
+
+# Example configuration
+config['DATA_SOURCES'] = {
+    'source1': {
+        'type': 'api',
+        'url': 'https://api.example.com/data',
+        'api_key': 'your_api_key_here'
+    },
+    'source2': {
+        'type': 'file',
+        'path': '/path/to/data.csv'
+    }
+}
