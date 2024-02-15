@@ -1,3 +1,3 @@
-# data_processing/__init__.py
+from .ingest import ingest_data
 
-__all__ = ['ingest', 'transform', 'validate']
+__all__ = ['ingest_data']

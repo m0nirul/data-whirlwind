@@ -1,20 +1,12 @@
-import configparser
+import os
 
-# Initialize the config parser
-config = configparser.ConfigParser()
+# Data ingestion configuration
+DATA_SOURCE = os.getenv('DATA_SOURCE', 'default_source')
+DATA_UPDATE_INTERVAL = int(os.getenv('DATA_UPDATE_INTERVAL', 60))
 
-# Read the configuration file
-config.read('config.ini')
+# Dashboard configuration
+DASHBOARD_TITLE = os.getenv('DASHBOARD_TITLE', 'Data Whirlwind Dashboard')
+DASHBOARD_REFRESH_INTERVAL = int(os.getenv('DASHBOARD_REFRESH_INTERVAL', 5))
 
-# Example configuration
-config['DATA_SOURCES'] = {
-    'source1': {
-        'type': 'api',
-        'url': 'https://api.example.com/data',
-        'api_key': 'your_api_key_here'
-    },
-    'source2': {
-        'type': 'file',
-        'path': '/path/to/data.csv'
-    }
-}
+# Interactive plot elements
+PLOT_ELEMENTS = os.getenv('PLOT_ELEMENTS', 'line,bar,pie').split(',')
