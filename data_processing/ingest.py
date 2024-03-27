@@ -1,16 +1,24 @@
-# data_processing/ingest.py
+from typing import Dict, Any
+from .validators import DataValidator
 
-import pandas as pd
 
-def ingest_data(source: str) -> pd.DataFrame:
-    """Ingest data from a given source.
+class DataIngestor:
+    def __init__(self):
+        self.validator = DataValidator()
+    
+    def ingest(self, data: Dict[str, Any]) -> Union[bool, str]:
+        """Ingest and validate data.
 
-    Args:
-        source (str): The source of the data (e.g., file path, URL).
+        Args:
+            data (Dict[str, Any]): The data to ingest.
 
-    Returns:
-        pd.DataFrame: The ingested data as a DataFrame.
-    """
-    # Placeholder for actual ingestion logic
-    data = pd.read_csv(source)
-    return data
+        Returns:
+            bool: True if data is ingested and valid, False otherwise.
+            str: Error message if data is invalid.
+        """
+        validation_result = self.validator.validate(data)
+        if validation_result is not True:
+            return validation_result
+        
+        # Add data ingestion logic here
+        return True
