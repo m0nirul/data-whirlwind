@@ -1,21 +1,8 @@
-from typing import Any, Dict, Union
+def validate_data_type(data, expected_type):
+    if not isinstance(data, expected_type):
+        raise ValueError(f'Expected {expected_type} but got {type(data)}')
 
-class DataValidator:
-    def __init__(self):
-        pass
-    
-    def validate(self, data: Dict[str, Any]) -> Union[bool, str]:
-        """Validate the data structure and contents.
 
-        Args:
-            data (Dict[str, Any]): The data to validate.
-
-        Returns:
-            bool: True if data is valid, False otherwise.
-            str: Error message if data is invalid.
-        """
-        if not isinstance(data, dict):
-            return 'Data must be a dictionary'
-        
-        # Add more validation logic as needed
-        return True
+def validate_non_empty(data):
+    if not data:
+        raise ValueError('Data cannot be empty')
