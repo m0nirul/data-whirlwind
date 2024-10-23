@@ -2,14 +2,15 @@ import matplotlib.pyplot as plt
 
 
 class Plotter:
-    def __init__(self):
-        self.fig, self.ax = plt.subplots()
+    def __init__(self, data):
+        self.data = data
 
-    def create_plot(self, data, x_label, y_label, title):
-        self.ax.plot(data)
-        self.ax.set_xlabel(x_label)
-        self.ax.set_ylabel(y_label)
-        self.ax.set_title(title)
-
-    def show_plot(self):
+    def plot(self):
+        plt.figure()
+        plt.plot(self.data['x'], self.data['y'])
+        plt.xlabel(self.data['xlabel'])
+        plt.ylabel(self.data['ylabel'])
+        plt.title(self.data['title'])
+        plt.xlim(min(self.data['x']), max(self.data['x']))
+        plt.ylim(min(self.data['y']), max(self.data['y']))
         plt.show()
