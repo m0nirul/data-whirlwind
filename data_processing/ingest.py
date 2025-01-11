@@ -1,23 +1,19 @@
-import logging
-
-from .validators import validate_data
-from .transformers import transform_data
+from typing import Dict, Any
+from .validators import validate_data, validate_timestamp
 
 
-class DataIngestor:
-    def __init__(self, source):
-        self.source = source
-        self.logger = logging.getLogger(__name__)
+def ingest_data(data: Dict[str, Any]) -> bool:
+    """Ingest and validate data.
 
-    def ingest(self):
-        raw_data = self._fetch_data()
-        if not validate_data(raw_data):
-            self.logger.error('Invalid data received')
-            return None
-        processed_data = transform_data(raw_data)
-        return processed_data
+    Args:
+        data (Dict[str, Any]): The data to be ingested.
 
-    def _fetch_data(self):
-        self.logger.info('Fetching data from %s', self.source)
-        # Simulate data fetching
-        return {'key': 'value'}
+    Returns:
+        bool: True if data is successfully ingested, False otherwise.
+    """
+    if not validate_data(data):
+        return False
+    if not validate_timestamp(data['timestamp']):
+        return False
+    # Additional ingestion logic here
+    return True
