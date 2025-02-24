@@ -1,19 +1,19 @@
-from typing import Dict, Any
-from .validators import validate_data, validate_timestamp
+from data_processing.validators import validate_data
+from data_processing.transformers import transform_data
 
 
-def ingest_data(data: Dict[str, Any]) -> bool:
-    """Ingest and validate data.
 
-    Args:
-        data (Dict[str, Any]): The data to be ingested.
+class DataIngestor:
+    def __init__(self, data_source):
+        self.data_source = data_source
 
-    Returns:
-        bool: True if data is successfully ingested, False otherwise.
-    """
-    if not validate_data(data):
-        return False
-    if not validate_timestamp(data['timestamp']):
-        return False
-    # Additional ingestion logic here
-    return True
+    def ingest(self):
+        raw_data = self._fetch_data()
+        validated_data = validate_data(raw_data)
+        transformed_data = transform_data(validated_data)
+        return transformed_data
+
+    def _fetch_data(self):
+        # Placeholder for actual data fetching logic
+        # This could be from a database, API, or file
+        return []
