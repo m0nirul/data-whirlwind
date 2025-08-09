@@ -1,29 +1,30 @@
-import logging
-
-import pandas as pd
-
 from .validators import validate_data
 from .transformers import transform_data
-
+import logging
 
 logger = logging.getLogger(__name__)
-
 
 class DataIngestor:
     def __init__(self, source):
         self.source = source
 
-    def ingest(self):
+    def fetch_data(self):
         try:
-            logger.info('Starting data ingestion from %s', self.source)
-            raw_data = pd.read_csv(self.source)
-            if validate_data(raw_data):
-                transformed_data = transform_data(raw_data)
-                logger.info('Data ingestion and transformation successful')
-                return transformed_data
-            else:
-                logger.error('Data validation failed')
-                raise ValueError('Invalid data')
+            raw_data = self.source.get_data()
+            return raw_data
         except Exception as e:
-            logger.error('Error during data ingestion: %s', str(e))
-            raise
+            logger.error(f"Error fetching data: {e}")
+            return None
+
+    def process_data(self, raw_data):
+        if validate_data(raw_data):
+            return transform_data(raw_data)
+        else:
+            logger.error("Data validation failed")
+            return None
+
+    def ingest(self):
+        raw_data = self.fetch_data()
+        if raw_data:
+            return self.process_data(raw_data)
+        return None
