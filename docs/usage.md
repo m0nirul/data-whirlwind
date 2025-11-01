@@ -2,71 +2,64 @@
 
 ## Real-Time Data Ingestion
 
-Data Whirlwind supports real-time data ingestion, allowing you to visualize data as it is received. This feature is essential for monitoring live data streams and making data-driven decisions in real-time.
+Data Whirlwind supports real-time data ingestion from various sources. To configure data ingestion, you need to update the `config.py` file with the appropriate settings.
 
-### Configuration
-
-To enable real-time data ingestion, you need to configure the data source in the `config.py` file. Here is an example configuration:
+### Configuration Example
 
 ```python
-DATA_SOURCE = {
-    'type': 'real_time',
-    'url': 'http://api.example.com/data-stream',
-    'interval': 5  # seconds
-}
+# config.py
+
+DATA_SOURCES = [
+    {
+        'name': 'source1',
+        'type': 'api',
+        'url': 'https://api.example.com/data'
+    },
+    {
+        'name': 'source2',
+        'type': 'file',
+        'path': '/path/to/data/file.csv'
+    }
+]
 ```
 
-### Running the Application
+### Ingestion Process
 
-To start the application with real-time data ingestion, run the following command:
-
-```sh
-python main.py --mode real_time
-```
-
-This will start the application in real-time mode, and you can visualize the data as it is ingested.
+1. The `data_processing/ingest.py` module handles the ingestion of data from the configured sources.
+2. Data is validated using the `data_processing/validators.py` module.
+3. Validated data is then transformed using the `data_processing/transformers.py` module.
 
 ## Customizable Dashboards
 
-Data Whirlwind allows you to create customizable dashboards to visualize your data in various ways. You can add different types of plots and charts to your dashboard to get insights from your data.
+Data Whirlwind allows you to create customizable dashboards to visualize your data. The `visualization/plotter.py` module contains the necessary functions to generate plots and dashboards.
 
-### Creating a Dashboard
-
-To create a custom dashboard, you need to define the layout and the plots you want to include. Here is an example of how to create a simple dashboard:
+### Example Dashboard Configuration
 
 ```python
-from visualization.plotter import Plotter
+# main.py
 
-# Initialize the plotter
-plotter = Plotter()
+from visualization.plotter import create_dashboard
 
-# Add a line plot
-plotter.add_plot('line', data=line_data, x='time', y='value')
+def main():
+    dashboard = create_dashboard()
+    dashboard.show()
 
-# Add a bar plot
-plotter.add_plot('bar', data=bar_data, x='category', y='count')
-
-# Display the dashboard
-plotter.show()
+if __name__ == '__main__':
+    main()
 ```
 
 ## Interactive Plot Elements
 
-Data Whirlwind supports interactive plot elements, allowing you to interact with your data directly from the dashboard. You can hover over data points, zoom in and out, and more.
+The visualization module supports interactive plot elements, allowing users to interact with the data in real-time.
 
-### Enabling Interactivity
-
-To enable interactive plot elements, you need to configure the plotter to use an interactive backend. Here is an example configuration:
+### Interactive Plot Example
 
 ```python
-from visualization.plotter import Plotter
+# visualization/plotter.py
 
-# Initialize the plotter with interactive backend
-plotter = Plotter(backend='interactive')
+import plotly.express as px
 
-# Add a scatter plot with interactive elements
-plotter.add_plot('scatter', data=scatter_data, x='x', y='y', interactive=True)
-
-# Display the dashboard
-plotter.show()
+def create_interactive_plot(data):
+    fig = px.scatter(data, x='x_column', y='y_column', title='Interactive Plot')
+    fig.show()
 ```
